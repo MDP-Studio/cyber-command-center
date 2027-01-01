@@ -2,9 +2,7 @@
 
 A self-directed cybersecurity training platform with progress tracking, study timer, notes, guest mode, and optional synced accounts through a self-hosted backend.
 
-**[Live Demo](https://c3.mdpstudio.com.au)** - try it now, no account needed.
-
-**MDP Studio project page:** [CyberRoadmap / C3](https://mdpstudio.com.au/projects/cybersecurity-study-roadmap/)
+[Dashboard screenshot](screenshots/02-dashboard.png) · [MDP Studio project overview](https://mdpstudio.com.au/projects/cybersecurity-study-roadmap/)
 
 ## Screenshots
 
@@ -42,11 +40,7 @@ Daily breakdown of study sessions with dates, labels, durations, and streak coun
 
 ## Quick Start
 
-### Option A: Guest Mode
-
-Visit the **[live demo](https://c3.mdpstudio.com.au)**. Guest mode works instantly with localStorage persistence.
-
-### Option B: Local Development
+To try guest mode, start the app locally and choose the guest option. Progress stays in your browser.
 
 ```bash
 cp .env.example .env
@@ -58,12 +52,12 @@ If `VITE_C3_API_URL` is empty, the app runs in guest-only mode. Signed-in sync u
 
 ## Deploy
 
-**Frontend:** the production frontend currently runs as a Coolify static nginx container; the previous Netlify site is a rollback path. Build with `VITE_C3_API_URL=https://c3-api.mdpstudio.com.au` only after the remote API passes health, migration, backup, and smoke tests.
+**Frontend:** The hosted demo is offline. The screenshots above show the guest experience. Build with `VITE_C3_API_URL=https://c3-api.mdpstudio.com.au` only after the remote API passes health, migration, backup, and smoke tests.
 
-The current public frontend is served by the emergency Coolify static container described in the shared MDP deployment runbook. [`deploy/nginx.coolify.conf`](deploy/nginx.coolify.conf) is the canonical nginx configuration for that path and mirrors the repository's CSP and security headers. Its HTML cache policy includes `no-transform` so an edge proxy cannot inject scripts outside the reviewed CSP. Do not replace it with a generic static-site config.
+The shared deployment runbook describes the previous Coolify host. [`deploy/nginx.coolify.conf`](deploy/nginx.coolify.conf) is the canonical nginx configuration for that path and mirrors the repository's CSP and security headers. Its HTML cache policy includes `no-transform` so an edge proxy cannot inject scripts outside the reviewed CSP. Do not replace it with a generic static-site config.
 
 **Search readiness:** `public/robots.txt` and `public/sitemap.xml` publish the canonical `https://c3.mdpstudio.com.au` URLs for the dashboard, privacy, terms, and security pages.
-Public growth pages live at `/roadmap` and `/soc-checklist` so the project can rank for student and junior analyst learning searches, not only branded app queries.
+The frontend includes pages at `/roadmap` and `/soc-checklist` so the project can rank for student and junior analyst learning searches, not only branded app queries.
 
 **Backend:** run `docker-compose.remote.yml` on the remote PC. It starts the Fastify API, a private Postgres container, and a scheduled backup container. Postgres must stay off the public internet.
 
@@ -112,7 +106,7 @@ If VITE_C3_API_URL is empty:
 
 ## Security
 
-Security posture is documented in [`SECURITY.md`](SECURITY.md) and on the live [Security Policy](https://c3.mdpstudio.com.au/security) page. The current model is intentionally small: guest data stays in browser storage, signed-in account data is scoped by the backend API, email/password accounts can opt in to authenticator MFA, and task notes, simulation-event labels, or assessment-drill metadata should not be used for secrets, client data, payment details, or incident evidence. Assessment outcome reporting is descriptive training evidence, not a certification or hiring prediction.
+Security posture is documented in [`SECURITY.md`](SECURITY.md) and in the [site policy](public/security.html). The current model is intentionally small: guest data stays in browser storage, signed-in account data is scoped by the backend API, email/password accounts can opt in to authenticator MFA, and task notes, simulation-event labels, or assessment-drill metadata should not be used for secrets, client data, payment details, or incident evidence. Assessment outcome reporting is descriptive training evidence, not a certification or hiring prediction.
 
 Production headers are defined for Netlify in `netlify.toml`, for the standard Docker image in `nginx.conf`, and for the current Coolify static container in `deploy/nginx.coolify.conf`:
 
@@ -130,4 +124,4 @@ dependency audit. CSP violation reports expire from the active database after
 
 Security reports: email `meidie@mdpstudio.com.au` with the subject `Security report: Cyber Command Center`. See `SECURITY.md` for scope, data lifecycle, known gaps, and incident reporting details.
 
-[Privacy Policy](https://c3.mdpstudio.com.au/privacy) | [Terms of Service](https://c3.mdpstudio.com.au/terms) | [Security Policy](https://c3.mdpstudio.com.au/security)
+[Privacy Policy](public/privacy.html) | [Terms of Service](public/terms.html) | [Security Policy](SECURITY.md)
