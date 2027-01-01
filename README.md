@@ -117,10 +117,18 @@ Production headers are defined for Netlify in `netlify.toml`, for the standard D
 - `Content-Security-Policy` limited to the app, Google Fonts, and `https://c3-api.mdpstudio.com.au`
 - `Cache-Control: public, no-cache, no-transform` for HTML to prevent edge script injection
 
-CI runs lint, unit tests, a real Postgres migration/integration test, the
-production build, focused Playwright/axe keyboard checks, and the production
-dependency audit. CSP violation reports expire from the active database after
-30 days and may remain only in the documented backup window.
+CI uses Node.js 22 for lint, unit tests, a real Postgres migration/integration
+test, the production build, Playwright/axe checks and the production dependency
+audit. The password reset test uses a loopback SMTP server to check rejected
+recipients and the delivered link without sending external mail.
+
+For coverage, `test-exclude` 8 still requires affected releases of `glob` and
+`minimatch`. The npm overrides apply only to that tool. Remove them once its
+dependency ranges allow the fixes and both `npm run test:coverage` and
+`npm audit` pass without overrides.
+
+CSP violation reports expire from the active database after 30 days and may
+remain only in the documented backup window.
 
 Security reports: email `meidie@mdpstudio.com.au` with the subject `Security report: Cyber Command Center`. See `SECURITY.md` for scope, data lifecycle, known gaps, and incident reporting details.
 
