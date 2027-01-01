@@ -40,7 +40,7 @@ Daily breakdown of study sessions with dates, labels, durations, and streak coun
 
 ## Quick Start
 
-To try guest mode, start the app locally and choose the guest option. Progress stays in your browser.
+Leave `VITE_C3_API_URL` empty to open the guest dashboard directly. This build hides sign-in and saves progress in the current browser profile. Export a copy before clearing site data.
 
 ```bash
 cp .env.example .env

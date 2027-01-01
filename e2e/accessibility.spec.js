@@ -48,3 +48,22 @@ test('guest dashboard has no automatically detectable WCAG violations', async ({
     nodes: violation.nodes.length,
   }))).toEqual([]);
 });
+
+test('guest-only builds offer local progress without an unusable sign-in action', async ({ page }) => {
+  const requests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.startsWith('/api/')) requests.push(request.url());
+  });
+  await page.goto('/');
+  await expect(page.getByLabel('Guest mode status')).toContainText('saved in this browser');
+  await expect(page.getByRole('button', { name: /sign in|sign out/i })).toHaveCount(0);
+
+  const phase = page.getByRole('button', { name: /01 - foundations/i });
+  const firstTask = page.getByRole('checkbox').first();
+  await phase.click();
+  await firstTask.check();
+  await page.reload();
+  await phase.click();
+  await expect(firstTask).toBeChecked();
+  expect(requests).toEqual([]);
+});

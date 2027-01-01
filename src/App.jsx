@@ -305,11 +305,15 @@ function ProjectAboutPanel() {
     },
     {
       label: "Progress system",
-      text: "Guest mode stores progress in the browser. Signed-in accounts sync progress, notes, and study sessions through the self-hosted API.",
+      text: apiConfigured
+        ? "Guest mode stores progress in the browser. Signed-in accounts sync progress, notes, and study sessions through the self-hosted API."
+        : "This browser saves your completed tasks, notes and study sessions. Export a copy before clearing site data.",
     },
     {
       label: "Security boundary",
-      text: "The API enforces per-user access, while guest mode avoids account setup entirely.",
+      text: apiConfigured
+        ? "The API enforces per-user access, while guest mode avoids account setup entirely."
+        : "Anyone using this browser profile can read your notes. Keep passwords and private details out of them.",
     },
     {
       label: "Who it is for",
@@ -332,7 +336,7 @@ function ProjectAboutPanel() {
             A cybersecurity training command center for self-directed study.
           </h2>
           <p style={{ margin: "10px 0 0", color: dim, fontSize: 14, lineHeight: 1.6 }}>
-            Cyber Command Center helps organize hands-on security learning with task tracking, a study timer, training logs, notes, guest access, and optional account sync.
+            Track tasks, time your study sessions and keep notes alongside your training log.{apiConfigured && " Sign in to sync across devices."}
           </p>
           <p style={{ margin: "10px 0 0", color: dimmer, fontSize: 13, lineHeight: 1.6 }}>
             Built by Meidie Fei as part of a cybersecurity portfolio focused on practical training workflows and safe account boundaries.
@@ -760,10 +764,12 @@ function Dashboard({ user, signOut, isGuest }) {
               <span style={{ color: "rgba(255,255,255,0.85)" }}> COMMAND</span>
             </h1>
           </div>
-          <button onClick={signOut} style={{
-            background: "transparent", border: `1px solid ${dimmer}`, borderRadius: 8,
-            color: dim, fontSize: 12, fontFamily: mono, padding: "8px 14px", cursor: "pointer",
-          }}>{isGuest ? "SIGN IN" : "SIGN OUT"}</button>
+          {signOut && (
+            <button onClick={signOut} style={{
+              background: "transparent", border: `1px solid ${dimmer}`, borderRadius: 8,
+              color: dim, fontSize: 12, fontFamily: mono, padding: "8px 14px", cursor: "pointer",
+            }}>{isGuest ? "SIGN IN" : "SIGN OUT"}</button>
+          )}
         </div>
         <p style={{ color: dim, fontSize: 13, fontFamily: mono, marginTop: 4 }}>
           {isGuest ? "Guest operator" : user.email}
@@ -881,7 +887,7 @@ export default function App() {
   // No API? Skip auth entirely and run in guest mode.
   if (!apiConfigured) {
     const guestUser = { id: "guest", email: "guest" };
-    return <Dashboard user={guestUser} signOut={() => {}} isGuest={true} />;
+    return <Dashboard user={guestUser} isGuest />;
   }
 
   if (auth.loading) {
